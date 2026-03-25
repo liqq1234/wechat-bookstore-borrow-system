@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.BorrowRecordDao">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        a.id as id
+        ,a.borrow_record_uuid_number as borrowRecordUuidNumber
+        ,a.tushu_id as tushuId
+        ,a.yonghu_id as yonghuId
+        ,a.borrow_time as borrowTime
+        ,a.due_time as dueTime
+        ,a.return_time as returnTime
+        ,a.borrow_status_types as borrowStatusTypes
+        ,a.create_time as createTime
+    </sql>
+    <select id="selectListView" parameterType="map" resultType="com.entity.view.BorrowRecordView" >
+        SELECT
+        <include refid="Base_Column_List" />
+        ,borrowStatusDictionary.index_name as borrowStatusValue
+        ,tushu.tushu_name as tushuName
+        ,tushu.isbn as isbn
+        ,tushu.tushu_photo as tushuPhoto
+        ,tushu.tushu_zuozhe as tushuZuozhe
+        ,tushu.tushu_chubanshe as tushuChubanshe
+        ,tushu.tushu_types as tushuTypes
+        ,tushuValueDictionary.index_name as tushuValue
+        ,tushu.tushu_kucun_number as tushuKucunNumber
+        ,yonghu.yonghu_name as yonghuName
+        ,yonghu.yonghu_photo as yonghuPhoto
+        ,yonghu.yonghu_phone as yonghuPhone
+
+        FROM borrow_record a
+        left JOIN dictionary borrowStatusDictionary ON a.borrow_status_types = borrowStatusDictionary.code_index AND borrowStatusDictionary.dic_code = 'borrow_status_types'
+        left JOIN tushu tushu ON a.tushu_id = tushu.id
+        left JOIN dictionary tushuValueDictionary ON tushu.tushu_types = tushuValueDictionary.code_index AND tushuValueDictionary.dic_code = 'tushu_types'
+        left JOIN yonghu yonghu ON a.yonghu_id = yonghu.id
+
+        <where>
+            <if test="params.ids != null">
+                and a.id in
+                <foreach item="item" index="index" collection="params.ids" open="(" separator="," close=")">
+                #{item}
+                </foreach>
+            </if>
+            <if test=" params.borrowRecordUuidNumber != '' and params.borrowRecordUuidNumber != null and params.borrowRecordUuidNumber != 'null' ">
+                and a.borrow_record_uuid_number like CONCAT('%',#{params.borrowRecordUuidNumber},'%')
+            </if>
+            <if test="params.tushuId != null and params.tushuId != ''">
+                and a.tushu_id = #{params.tushuId}
+            </if>
+            <if test="params.yonghuId != null and params.yonghuId != ''">
+                and a.yonghu_id = #{params.yonghuId}
+            </if>
+            <if test="params.borrowStatusTypes != null and params.borrowStatusTypes != ''">
+                and a.borrow_status_types = #{params.borrowStatusTypes}
+            </if>
+
+            <!-- 图书过滤 -->
+            <if test=" params.tushuName != '' and params.tushuName != null and params.tushuName != 'null' ">
+                and tushu.tushu_name like CONCAT('%',#{params.tushuName},'%')
+            </if>
+            <if test=" params.isbn != '' and params.isbn != null and params.isbn != 'null' ">
+                and tushu.isbn like CONCAT('%',#{params.isbn},'%')
+            </if>
+            
+            <!-- 用户过滤 -->
+            <if test=" params.yonghuName != '' and params.yonghuName != null and params.yonghuName != 'null' ">
+                and yonghu.yonghu_name like CONCAT('%',#{params.yonghuName},'%')
+            </if>
+        </where>
+        order by a.id desc
+    </select>
+
+</mapper>

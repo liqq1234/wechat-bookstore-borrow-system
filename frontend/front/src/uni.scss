@@ -1,0 +1,31 @@
+/* 颜色变量 */
+$primary-color: #FE8010;
+$secondary-color: #FF978D;
+$primary-light: #FF978D;
+$primary-gradient: linear-gradient(135deg, #FF978D 0%, #FE8010 100%);
+$bg-color: #F8F9FA;
+$text-main: #333333;
+$text-sub: #666666;
+$text-light: #999999;
+$border-color: #EEEEEE;
+$white: #FFFFFF;
+$red: #F56C6C;
+
+/* 间距与圆角 */
+$radius-lg: 32rpx;
+$radius-md: 24rpx;
+$radius-sm: 12rpx;
+$padding-main: 30rpx;
+
+/* 混合器 */
+@mixin glass-effect {
+	background: rgba(255, 255, 255, 0.7);
+	backdrop-filter: blur(20px);
+	border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+@mixin flex-center {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}

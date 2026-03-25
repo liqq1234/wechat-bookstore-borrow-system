@@ -1,0 +1,53 @@
+{
+    "name" : "自助书店借阅系统",
+    "appid" : "",
+    "description" : "",
+    "versionName" : "1.0.0",
+    "versionCode" : "100",
+    "transformPx" : false,
+    "app-plus" : {
+        "usingComponents" : true,
+        "nvueStyleCompiler" : "uni-app",
+        "compilerVersion" : 3,
+        "splashscreen" : {
+            "alwaysShowBeforeRender" : true,
+            "waiting" : true,
+            "autoclose" : true,
+            "delay" : 0
+        },
+        "modules" : {},
+        "distribute" : {
+            "google" : {
+                "permissions" : []
+            },
+            "apple" : {},
+            "plugins" : {
+                "ad" : {}
+            }
+        }
+    },
+    "quickapp" : {},
+    "mp-weixin" : {
+        "appid" : "touristappid",
+        "setting" : {
+            "urlCheck" : false,
+            "es6": true,
+            "postcss": false,
+            "minified": true
+        },
+        "usingComponents" : false,
+        "lazyCodeLoading": "requiredComponents",
+        "style": "v2"
+    },
+    "vueVersion" : "3",
+    "h5" : {
+        "router" : {
+            "mode" : "hash",
+            "base" : "./"
+        },
+        "devServer" : {
+            "port" : 5173,
+            "disableHostCheck" : true
+        }
+    }
+}

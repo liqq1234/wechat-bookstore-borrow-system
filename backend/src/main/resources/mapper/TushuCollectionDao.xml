@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.TushuCollectionDao">
+
+    <select id="selectListView" resultType="com.entity.view.TushuCollectionView" >
+        SELECT
+        a.*
+        ,tushu.tushu_name as tushuName
+        ,tushu.tushu_photo as tushuPhoto
+        ,yonghu.yonghu_name as yonghuName
+        FROM tushu_collection  a
+        left JOIN tushu tushu ON a.tushu_id = tushu.id
+        left JOIN yonghu yonghu ON a.yonghu_id = yonghu.id
+        <where>
+            <if test="params.yonghuId != null and params.yonghuId != ''">
+                and a.yonghu_id = #{params.yonghuId}
+            </if>
+        </where>
+        order by a.id desc
+    </select>
+
+</mapper>

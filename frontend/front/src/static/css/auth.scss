@@ -1,0 +1,132 @@
+.login-container {
+	height: 100vh;
+	background: $bg-color;
+	position: relative;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 40rpx;
+}
+
+.bg-shape {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(80px);
+	z-index: 0;
+}
+
+.shape1 {
+	width: 400rpx;
+	height: 400rpx;
+	background: rgba($primary-color, 0.3);
+	top: -100rpx;
+	right: -100rpx;
+}
+
+.shape2 {
+	width: 500rpx;
+	height: 500rpx;
+	background: rgba($primary-light, 0.2);
+	bottom: -150rpx;
+	left: -150rpx;
+}
+
+.login-card {
+	width: 100%;
+	padding: 60rpx;
+	z-index: 1;
+}
+
+.header {
+	margin-bottom: 60rpx;
+	display: flex;
+	flex-direction: column;
+}
+
+.title {
+	font-size: 48rpx;
+	font-weight: bold;
+	color: $text-main;
+	margin-bottom: 12rpx;
+}
+
+.subtitle {
+	font-size: 28rpx;
+	color: $text-light;
+}
+
+.input-group {
+	margin-bottom: 30rpx;
+}
+
+.label {
+	font-size: 24rpx;
+	color: $text-sub;
+	margin-bottom: 16rpx;
+	display: block;
+}
+
+.input {
+	height: 100rpx;
+	background: rgba(255, 255, 255, 0.5);
+	border-bottom: 1px solid $border-color;
+	padding: 0 20rpx;
+	font-size: 30rpx;
+	color: $text-main;
+}
+
+.placeholder {
+	color: $text-light;
+	font-size: 28rpx;
+}
+
+.picker-inner {
+	height: 100rpx;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border-bottom: 1px solid $border-color;
+	font-size: 30rpx;
+	color: $text-main;
+}
+
+.login-btn {
+	margin-top: 60rpx;
+	height: 100rpx;
+	line-height: 100rpx;
+	background: linear-gradient(135deg, #FFB07C 0%, #FE8010 100%);
+	color: $white;
+	border-radius: 50rpx;
+	font-size: 32rpx;
+	font-weight: 600;
+	box-shadow: 0 16rpx 32rpx rgba(254, 128, 16, 0.3);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+	
+	&:active {
+		transform: scale(0.96);
+		box-shadow: 0 8rpx 16rpx rgba(254, 128, 16, 0.2);
+		opacity: 0.95;
+	}
+}
+
+.footer-links {
+	margin-top: 40rpx;
+	display: flex;
+	justify-content: space-between;
+}
+
+.link {
+	font-size: 26rpx;
+	color: $primary-color;
+}
+
+.animate-fade-in {
+	animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+	from { opacity: 0; transform: translateY(20rpx); }
+	to { opacity: 1; transform: translateY(0); }
+}

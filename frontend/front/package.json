@@ -1,0 +1,29 @@
+{
+  "name": "weixinxiaochengxushudian-front",
+  "version": "1.0.0",
+  "scripts": {
+    "dev:h5": "uni --plugin @dcloudio/uni-h5",
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "build:h5": "uni build --plugin @dcloudio/uni-h5",
+    "build:mp-weixin": "uni build -p mp-weixin"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-alpha-3080220230511001",
+    "@dcloudio/uni-app-plus": "3.0.0-alpha-3080220230511001",
+    "@dcloudio/uni-components": "3.0.0-alpha-3080220230511001",
+    "@dcloudio/uni-h5": "3.0.0-alpha-3080220230511001",
+    "@dcloudio/uni-mp-weixin": "3.0.0-alpha-3080220230511001",
+    "@dcloudio/uni-stacktracey": "3.0.0-alpha-3080220230511001",
+    "@dcloudio/uni-ui": "^1.4.28",
+    "vue": "^3.2.45",
+    "vue-i18n": "^9.1.9",
+    "vuex": "^4.0.2"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "^3.3.2",
+    "@dcloudio/uni-cli-shared": "3.0.0-alpha-3080220230511001",
+    "@dcloudio/vite-plugin-uni": "3.0.0-alpha-3080220230511001",
+    "sass": "^1.56.1",
+    "vite": "^4.0.3"
+  }
+}
